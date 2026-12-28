@@ -1,0 +1,7 @@
+Implement a new endpoint to update a task by uuid.
+
+Introduce a new field for saved tasks, status, with the possible values of DONE, TODO.
+
+A task can be updated by it's status, or by it's due date.
+
+Validate the endpoint using tests, saved as a separate test, next to the created route file.

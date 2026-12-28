@@ -1,0 +1,11 @@
+Implement a new endpoint for this server in this repository. The path is /tasks, it receives json body with a task name and due date field. Task name is string, due date is a JSON datetime. The endpoint operation id is postTask. Save the endpoint by its operation id in the operations folder.
+
+Save the input data in an in-memory map, mapping the data to a uuid, which is returned on successful call as a response text. The map must be registered on the fastify server, and accessed through the fastify request object.
+
+Run input validation and sanitation on the received data, make sure due date will be saved as Date.
+
+Implement the endpoint into a route file and use Fastify input schema validation with Typebox. The endpoint is a route module for fastify, export the config, the schema, the errorhandler and the route handler.
+
+Import all properties from the new route as an object and use that object in server.route.
+
+Validate the endpoint using tests, saved as a separate test, next to the created route file.
