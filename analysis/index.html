@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Past OpenCode Sessions — Muse Glimmer 1.5 30B</title>
+<meta name="description" content="Summary of past OpenCode sessions on this machine.">
+<style>
+body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 2rem; background: #f4f4f4; color: #222; }
+.page-header { background: #1a1a1a; color: #fff; padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem; }
+.page-header h1 { margin: 0 0 .5rem; }
+.page-header p { margin: 0; }
+.header-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+.header-meta span { background: #333; padding: .35rem .6rem; border-radius: 4px; }
+.summary-banner { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin: 1rem 0; }
+.summary-banner div { background: #fff; padding: 1rem; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.filters { display: flex; gap: .75rem; margin: 1rem 0; flex-wrap: wrap; }
+.filters input, .filters select { padding: .5rem; border: 1px solid #ccc; border-radius: 4px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; }
+.session-card { background: #fff; padding: 1rem; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.1); cursor: pointer; }
+.session-card:hover { outline: 2px solid #4a90e2; }
+.session-card h2 { margin: 0 0 .5rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .75rem; font-size: .9rem; color: #555; }
+.stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; margin: 1rem 0; font-size: .9rem; }
+.stats-grid div { background: #f8f8f8; padding: .75rem; border-radius: 4px; }
+.tool-summary, .prompt-preview, .final-preview { font-size: .9rem; }
+.open-btn { margin-top: .75rem; padding: .5rem 1rem; background: #0066cc; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+#detail { margin-top: 2rem; background: #fff; padding: 1.5rem; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.1); display: none; }
+#detail h2 { margin: 0 0 .5rem; }
+#detail .close { float: right; background: #ccc; border: none; padding: .25rem .75rem; border-radius: 4px; cursor: pointer; }
+.footer { margin-top: 2rem; color: #555; font-size: .9rem; }
+</style>
+</head>
+<body>
+<header class="page-header">
+  <h1>Past OpenCode Sessions</h1>
+  <p class="subtitle">Summary of past sessions on this machine — current session excluded.</p>
+  <div class="header-meta">
+    <span><strong>Model:</strong> Muse Glimmer 1.5 30B</span>
+    <span><strong>Running environment:</strong> Intel(R) Core(TM) i5-14600K 32 GB RAM, Nvidia RTX 5080 16 GB</span>
+    <span><strong>Generated:</strong> 2026-12-29 13:49:05</span>
+  </div>
+</header>
+<div class="summary-banner">
+  <div><strong>Past sessions</strong><br>4</div>
+  <div><strong>Total messages</strong><br>147</div>
+  <div><strong>Total tool calls</strong><br>176</div>
+  <div><strong>Total input tokens</strong><br>104,540</div>
+  <div><strong>Total output tokens</strong><br>59,973</div>
+  <div><strong>Total cache read</strong><br>4,404,362</div>
+  <div><strong>Total cost</strong><br>$0.00</div>
+</div>
+
+<div class="filters">
+  <input id="search" type="search" placeholder="Search sessions by title, slug, or tool…" aria-label="Search sessions">
+  <select id="sort" aria-label="Sort sessions">
+    <option value="newest">Newest first</option>
+    <option value="oldest">Oldest first</option>
+    <option value="most-tools">Most tool calls</option>
+    <option value="most-messages">Most messages</option>
+  </select>
+</div>
+
+<div class="grid" id="grid"><article class="session-card" data-session-id="ses_d3e2bb79affehRF7533EuWt5e0" data-slug="neon-star" tabindex="0" role="button" aria-label="View Delete task by uuid endpoint">
+  <h2>Delete task by uuid endpoint</h2>
+  <div class="meta">
+    <span class="slug">neon-star</span>
+    <span>2026-12-29 12:44:04 UTC → 2026-12-29 12:45:24 UTC (1m 19s)</span>
+    <span>18 messages · 16 assistant · 1 user</span>
+    <span>27 tool calls</span>
+    <span>Outcome: succeeded</span>
+  </div>
+  <div class="stats-grid">
+    <div><strong>Input tokens</strong><br>23,894</div>
+    <div><strong>Output tokens</strong><br>8,441</div>
+    <div><strong>Cache read</strong><br>400,239</div>
+    <div><strong>Cost</strong><br>$0.00</div>
+  </div>
+  <p class="tool-summary">Tools: read: 16, shell: 5, glob: 2, write: 2, edit: 2</p>
+  <p class="prompt-preview"><strong>Prompt:</strong> Implement a new endpoint to delete a task by uuid.
+
+Validate the endpoint using tests, saved as a separate test, next to the created route file.
+…</p>
+  <p class="final-preview"><strong>Final answer:</strong> Implemented a `DELETE` endpoint for deleting a task by UUID:
+
+**New route — `operations/deleteTask.mjs`**
+- Route: `DELETE /tasks/:uuid` (`operationId: deleteTask`)
+- Follows the existing `postTask`/`getTask`/`updateTask` patterns: TypeBox `params` schema with `uuid` format/pattern, shared `errorHandler`/`errorhandler`, `handler`, and `routeHandler`, exported as a `server.route(deleteTask)`-ready …</p>
+  <button class="open-btn" type="button">Open details →</button>
+</article>
+<article class="session-card" data-session-id="ses_d3e2e416effesocBmqbqvl9J2Q" data-slug="eager-island" tabindex="0" role="button" aria-label="View Update task by uuid endpoint">
+  <h2>Update task by uuid endpoint</h2>
+  <div class="meta">
+    <span class="slug">eager-island</span>
+    <span>2026-12-29 12:41:18 UTC → 2026-12-29 12:43:55 UTC (2m 37s)</span>
+    <span>46 messages · 44 assistant · 1 user</span>
+    <span>54 tool calls</span>
+    <span>Outcome: succeeded</span>
+  </div>
+  <div class="stats-grid">
+    <div><strong>Input tokens</strong><br>28,181</div>
+    <div><strong>Output tokens</strong><br>19,414</div>
+    <div><strong>Cache read</strong><br>1,493,606</div>
+    <div><strong>Cost</strong><br>$0.00</div>
+  </div>
+  <p class="tool-summary">Tools: read: 20, edit: 19, shell: 9, glob: 2, write: 2</p>
+  <p class="prompt-preview"><strong>Prompt:</strong> Implement a new endpoint to update a task by uuid.
+
+Introduce a new field for saved tasks, status, with the possible values of DONE, TODO.
+
+A task can be updated by it&#x27;s status, or by it&#x27;s due date.
+
+Validate the endpoin…</p>
+  <p class="final-preview"><strong>Final answer:</strong> Implemented the update endpoint and the new `status` field:
+
+**New route — `operations/updateTask.mjs`**
+- `PUT /tasks/:uuid`, operationId `updateTask`
+- Exported `config`, `schema`, `errorHandler`/`errorhandler`, `handler`/`routeHandler` (and the `updateTask` bundle), following the existing `postTask`/`getTask` pattern.
+- Body accepts `status` (`&quot;DONE&quot;` | `&quot;TODO&quot;`, via a TypeBox string `enum`) an…</p>
+  <button class="open-btn" type="button">Open details →</button>
+</article>
+<article class="session-card" data-session-id="ses_d3e2fce5cffesqOvV03Lf4cxGq" data-slug="cosmic-pixel" tabindex="0" role="button" aria-label="View Get task by uuid endpoint">
+  <h2>Get task by uuid endpoint</h2>
+  <div class="meta">
+    <span class="slug">cosmic-pixel</span>
+    <span>2026-12-29 12:39:36 UTC → 2026-12-29 12:41:09 UTC (1m 32s)</span>
+    <span>23 messages · 21 assistant · 1 user</span>
+    <span>27 tool calls</span>
+    <span>Outcome: succeeded</span>
+  </div>
+  <div class="stats-grid">
+    <div><strong>Input tokens</strong><br>12,614</div>
+    <div><strong>Output tokens</strong><br>11,081</div>
+    <div><strong>Cache read</strong><br>341,903</div>
+    <div><strong>Cost</strong><br>$0.00</div>
+  </div>
+  <p class="tool-summary">Tools: read: 14, shell: 7, edit: 3, write: 2, glob: 1</p>
+  <p class="prompt-preview"><strong>Prompt:</strong> Implement a new endpoint to get a task by it&#x27;s uuid.
+
+Validate the endpoint using tests, saved as a separate test, next to the created route file.
+…</p>
+  <p class="final-preview"><strong>Final answer:</strong> Implemented a new `GET /tasks/:uuid` endpoint:
+
+- Created `operations/getTask.mjs` following the existing `postTask` route-module pattern:
+  - Exports `method`, `url`, `operationId`/`operationID`, `config`, `schema`, `errorHandler`/`errorhandler`, `handler`, and `routeHandler`, plus a `getTask` bundle and default export.
+  - Validates the `uuid` path parameter with TypeBox (`format: &quot;uuid&quot;` and a …</p>
+  <button class="open-btn" type="button">Open details →</button>
+</article>
+<article class="session-card" data-session-id="ses_d3e33e637ffeMo5aI0MGzufFlX" data-slug="mighty-river" tabindex="0" role="button" aria-label="View New postTask endpoint">
+  <h2>New postTask endpoint</h2>
+  <div class="meta">
+    <span class="slug">mighty-river</span>
+    <span>2026-12-29 12:35:08 UTC → 2026-12-29 12:38:42 UTC (3m 34s)</span>
+    <span>60 messages · 58 assistant · 1 user</span>
+    <span>68 tool calls</span>
+    <span>Outcome: succeeded</span>
+  </div>
+  <div class="stats-grid">
+    <div><strong>Input tokens</strong><br>39,851</div>
+    <div><strong>Output tokens</strong><br>21,037</div>
+    <div><strong>Cache read</strong><br>2,168,614</div>
+    <div><strong>Cost</strong><br>$0.00</div>
+  </div>
+  <p class="tool-summary">Tools: shell: 28, read: 22, grep: 7, edit: 6, write: 2</p>
+  <p class="prompt-preview"><strong>Prompt:</strong> Implement a new endpoint for this server in this repository. The path is /tasks, it receives json body with a task name and due date field. Task name is string, due date is a JSON datetime. The endpoint operation id is p…</p>
+  <p class="final-preview"><strong>Final answer:</strong> Implemented the `postTask` endpoint (`POST /tasks`):
+
+* **Created `operations/postTask.mjs`** — exports `config`, `schema`, `errorHandler`/`errorhandler`, `handler`/`routeHandler`, `method`, `url`, and `operationId`, plus a bundled `postTask` object usable directly with `server.route()`. Uses TypeBox schema validation (`name`: string, `dueDate`: string with `format: &#x27;date-time&#x27;`, `additionalProper…</p>
+  <button class="open-btn" type="button">Open details →</button>
+</article></div>
+
+<section id="detail" aria-live="polite"></section>
+
+<script>
+const sessions = [
+  {
+    "id": "ses_d3e2bb79affehRF7533EuWt5e0",
+    "title": "Delete task by uuid endpoint",
+    "slug": "neon-star",
+    "created": 1798548244617,
+    "updated": 1798548324182,
+    "duration": "1m 19s",
+    "outcome": "succeeded",
+    "cost": 0,
+    "tokens": {
+      "input": 23894,
+      "output": 8441,
+      "reasoning": 0,
+      "cache": {
+        "read": 400239,
+        "write": 0
+      }
+    },
+    "user_count": 1,
+    "assistant_count": 16,
+    "message_count": 18,
+    "tool_count": 27,
+    "tool_counts": {
+      "read": 16,
+      "shell": 5,
+      "glob": 2,
+      "write": 2,
+      "edit": 2
+    },
+    "first_user": "Implement a new endpoint to delete a task by uuid.\n\nValidate the endpoint using tests, saved as a separate test, next to the created route file.\n",
+    "final_text": "Implemented a `DELETE` endpoint for deleting a task by UUID:\n\n**New route — `operations/deleteTask.mjs`**\n- Route: `DELETE /tasks/:uuid` (`operationId: deleteTask`)\n- Follows the existing `postTask`/`getTask`/`updateTask` patterns: TypeBox `params` schema with `uuid` format/pattern, shared `errorHandler`/`errorhandler`, `handler`, and `routeHandler`, exported as a `server.route(deleteTask)`-ready bundle.\n- Validates the UUID (non-empty, pattern), looks up the task case-insensitively in the in-memory `tasks` Map (registered in `app.mjs` / `request.tasks`), and:\n  - returns `204` with no content on success\n  - returns `404` if the task is not found (including on a second delete)\n  - returns `400` for a malformed UUID, `500` if the store is unavailable\n\n**Wiring — `app.mjs`**\n- Imports and registers `deleteTask` alongside the other operations.\n\n**Tests — `operations/deleteTask.test.mjs`** (separate file, next to the route)\n- 14 tests covering module exports/schema, successful deletion (verified via store size, `GET` returning `404` afterwards), deleting only the specified task, case-insensitivity, `404` for unknown/well-formed-unknown and double-delete, `400` for malformed UUIDs, and direct `handler`/`errorHandler` behaviour.\n\nAll tests pass: **62 passing, 0 failing** (`npm test`).",
+    "file": "neon-star.html",
+    "raw_file": "neon-star.json"
+  },
+  {
+    "id": "ses_d3e2e416effesocBmqbqvl9J2Q",
+    "title": "Update task by uuid endpoint",
+    "slug": "eager-island",
+    "created": 1798548078257,
+    "updated": 1798548235487,
+    "duration": "2m 37s",
+    "outcome": "succeeded",
+    "cost": 0,
+    "tokens": {
+      "input": 28181,
+      "output": 19414,
+      "reasoning": 0,
+      "cache": {
+        "read": 1493606,
+        "write": 0
+      }
+    },
+    "user_count": 1,
+    "assistant_count": 44,
+    "message_count": 46,
+    "tool_count": 54,
+    "tool_counts": {
+      "read": 20,
+      "edit": 19,
+      "shell": 9,
+      "glob": 2,
+      "write": 2,
+      "grep": 2
+    },
+    "first_user": "Implement a new endpoint to update a task by uuid.\n\nIntroduce a new field for saved tasks, status, with the possible values of DONE, TODO.\n\nA task can be updated by it's status, or by it's due date.\n\nValidate the endpoint using tests, saved as a separate test, next to the created route file.\n",
+    "final_text": "Implemented the update endpoint and the new `status` field:\n\n**New route — `operations/updateTask.mjs`**\n- `PUT /tasks/:uuid`, operationId `updateTask`\n- Exported `config`, `schema`, `errorHandler`/`errorhandler`, `handler`/`routeHandler` (and the `updateTask` bundle), following the existing `postTask`/`getTask` pattern.\n- Body accepts `status` (`\"DONE\"` | `\"TODO\"`, via a TypeBox string `enum`) and/or `dueDate` (`date-time`); both are optional at the schema level, and the handler rejects empty bodies (400), invalid statuses/dates (400), malformed UUIDs (400), and unknown tasks (404).\n- Updating one field preserves the other; both can be updated together. Lookup is case-insensitive, like `getTask`.\n\n**Status introduced in stored tasks**\n- `POST /tasks` now accepts an optional `status` (defaulting to `TODO`) and stores it.\n- `GET /tasks/:uuid` now returns `status` in addition to `name` and `dueDate` (defaulting legacy stored tasks to `TODO`).\n\n**Wiring**\n- Registered the route in `app.mjs` via `server.route(updateTask)`.\n\n**Tests**\n- Added the separate test file `operations/updateTask.test.mjs` next to the route (module exports, status-only, due-date-only, both, case-insensitivity, 404/400 cases, and direct-handler tests).\n- Extended `postTask.test.mjs` and `getTask.test.mjs` with `status` coverage.\n\nAll 48 tests pass (`npm test`).",
+    "file": "eager-island.html",
+    "raw_file": "eager-island.json"
+  },
+  {
+    "id": "ses_d3e2fce5cffesqOvV03Lf4cxGq",
+    "title": "Get task by uuid endpoint",
+    "slug": "cosmic-pixel",
+    "created": 1798547976644,
+    "updated": 1798548069512,
+    "duration": "1m 32s",
+    "outcome": "succeeded",
+    "cost": 0,
+    "tokens": {
+      "input": 12614,
+      "output": 11081,
+      "reasoning": 0,
+      "cache": {
+        "read": 341903,
+        "write": 0
+      }
+    },
+    "user_count": 1,
+    "assistant_count": 21,
+    "message_count": 23,
+    "tool_count": 27,
+    "tool_counts": {
+      "read": 14,
+      "shell": 7,
+      "edit": 3,
+      "write": 2,
+      "glob": 1
+    },
+    "first_user": "Implement a new endpoint to get a task by it's uuid.\n\nValidate the endpoint using tests, saved as a separate test, next to the created route file.\n",
+    "final_text": "Implemented a new `GET /tasks/:uuid` endpoint:\n\n- Created `operations/getTask.mjs` following the existing `postTask` route-module pattern:\n  - Exports `method`, `url`, `operationId`/`operationID`, `config`, `schema`, `errorHandler`/`errorhandler`, `handler`, and `routeHandler`, plus a `getTask` bundle and default export.\n  - Validates the `uuid` path parameter with TypeBox (`format: \"uuid\"` and a UUID pattern), and validates the `200` response as `{ name, dueDate }` with `dueDate` as `date-time`.\n  - Looks up the task in the server’s in-memory `tasks` Map (via `request.server.tasks` / `request.tasks` / `this.tasks`), case-insensitively. Returns `400` for malformed UUIDs, `404` when not found, `500` if the store is unavailable, and `200` with the stored task (converting `Date` `dueDate` to an ISO string).\n\n- Registered the route in `app.mjs` via `server.route(getTask)`.\n\n- Added `operations/getTask.test.mjs` covering module exports/schema, successful `GET` after `POST`, `404` for unknown/well-formed UUIDs, `400` for malformed/missing UUIDs, case-insensitivity, and direct handler behavior.\n\nValidation: `npm test` passes — 23 tests total, including 13 new `getTask` tests.",
+    "file": "cosmic-pixel.html",
+    "raw_file": "cosmic-pixel.json"
+  },
+  {
+    "id": "ses_d3e33e637ffeMo5aI0MGzufFlX",
+    "title": "New postTask endpoint",
+    "slug": "mighty-river",
+    "created": 1798547708401,
+    "updated": 1798547922470,
+    "duration": "3m 34s",
+    "outcome": "succeeded",
+    "cost": 0,
+    "tokens": {
+      "input": 39851,
+      "output": 21037,
+      "reasoning": 0,
+      "cache": {
+        "read": 2168614,
+        "write": 0
+      }
+    },
+    "user_count": 1,
+    "assistant_count": 58,
+    "message_count": 60,
+    "tool_count": 68,
+    "tool_counts": {
+      "shell": 28,
+      "read": 22,
+      "grep": 7,
+      "edit": 6,
+      "write": 2,
+      "glob": 1,
+      "webfetch": 1,
+      "websearch": 1
+    },
+    "first_user": "Implement a new endpoint for this server in this repository. The path is /tasks, it receives json body with a task name and due date field. Task name is string, due date is a JSON datetime. The endpoint operation id is postTask. Save the endpoint by its operation id in the operations folder.\n\nSave the input data in an in-memory map, mapping the data to a uuid, which is returned on successful call as a response text. The map must be registered on the fastify server, and accessed through the fastify request object.\n\nRun input validation and sanitation on the received data, make sure due date will be saved as Date.\n\nImplement the endpoint into a route file and use Fastify input schema validation with Typebox. The endpoint is a route module for fastify, export the config, the schema, the errorhandler and the route handler.\n\nImport all properties from the new route as an object and use that object in server.route.\n\nValidate the endpoint using tests, saved as a separate test, next to the created route file.\n",
+    "final_text": "Implemented the `postTask` endpoint (`POST /tasks`):\n\n* **Created `operations/postTask.mjs`** — exports `config`, `schema`, `errorHandler`/`errorhandler`, `handler`/`routeHandler`, `method`, `url`, and `operationId`, plus a bundled `postTask` object usable directly with `server.route()`. Uses TypeBox schema validation (`name`: string, `dueDate`: string with `format: 'date-time'`, `additionalProperties: false`, required fields, `200` response as string).\n* **Updated `app.mjs`** — imports the route as an object (`import * as postTask`) and registers it via `server.route(postTask)`. Registers the in-memory `Map` on the Fastify server (`server.decorate(\"tasks\", tasks)`) and makes it available through the request object (`decorateRequest` + `onRequest` hook setting `request.tasks = server.tasks`). Set `removeAdditional: false` so `additionalProperties: false` is enforced, and `coerceTypes: false`.\n* **Handler sanitation/validation** — trims the name, rejects empty/whitespace names and invalid dates, converts `dueDate` to a `Date`, generates a UUID with `randomUUID()`, stores `{ name, dueDate: Date }` in the map keyed by the UUID, and returns the UUID as `text/plain`.\n* **Added `operations/postTask.test.mjs`** — separate Node test suite covering exports, storage with trimmed name/`Date`, distinct UUIDs, 400 rejection for invalid/missing/extra fields, and direct `errorHandler`/`handler` behaviour.\n\nAll 10 tests pass (`npm test`), and a live `curl` check returned `200 text/plain` with a UUID and `400` for invalid input.",
+    "file": "mighty-river.html",
+    "raw_file": "mighty-river.json"
+  }
+];
+const grid = document.getElementById('grid');
+const detail = document.getElementById('detail');
+const search = document.getElementById('search');
+const sortSel = document.getElementById('sort');
+
+function renderDetail(s) {
+  detail.style.display = 'block';
+  detail.innerHTML = `
+    <button class="close" type="button" onclick="detail.style.display='none'">Close</button>
+    <h2>${s.title} <span style="color:#888">(${s.slug})</span></h2>
+    <p>Created: ${new Date(s.created*1000).toISOString()} · Updated: ${new Date(s.updated*1000).toISOString()} · Duration: ${s.duration} · Outcome: ${s.outcome || '—'}</p>
+    <p>Messages: ${s.message_count} (user ${s.user_count}, assistant ${s.assistant_count}) · Tool calls: ${s.tool_count} · Input tokens: ${(s.tokens.input || 0).toLocaleString()} · Output tokens: ${(s.tokens.output || 0).toLocaleString()} · Cache read: ${(s.tokens.cache?.read || 0).toLocaleString()} · Cost: $${(s.cost || 0).toFixed(2)}</p>
+    <h3>Tools</h3>
+    <p>${Object.entries(s.tool_counts).map(([k,v]) => k + ': ' + v).join(', ')}</p>
+    <h3>First prompt</h3>
+    <p>${s.first_user.replace(/\n/g, '<br>')}</p>
+    <h3>Final answer</h3>
+    <p>${s.final_text.replace(/\n/g, '<br>')}</p>
+    <p><a href="${s.file}">Open full detail page →</a></p>
+  `;
+  window.location.hash = 'session-' + s.id;
+  window.scrollTo({top: detail.offsetTop - 20, behavior: 'smooth'});
+}
+
+document.querySelectorAll('.session-card').forEach(card => {
+  const open = () => {
+    const id = card.dataset.sessionId;
+    const s = sessions.find(x => x.id === id);
+    if (s) renderDetail(s);
+  };
+  card.addEventListener('click', open);
+  card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+});
+
+function applyFilter() {
+  const q = search.value.toLowerCase();
+  const cards = [...document.querySelectorAll('.session-card')];
+  cards.forEach(card => {
+    const text = (card.querySelector('h2')?.textContent + ' ' + card.querySelector('.slug')?.textContent + ' ' + card.querySelector('.tool-summary')?.textContent || '').toLowerCase();
+    card.style.display = text.includes(q) || q === '' ? '' : 'none';
+  });
+  const visible = cards.filter(c => c.style.display !== 'none');
+  if (sortSel.value === 'oldest') visible.reverse();
+  if (sortSel.value === 'most-tools') visible.sort((a,b) => parseInt(b.textContent.match(/\d+ tool calls/)[0]) - parseInt(a.textContent.match(/\d+ tool calls/)[0]));
+  if (sortSel.value === 'most-messages') visible.sort((a,b) => parseInt(b.textContent.match(/\d+ messages/)[0]) - parseInt(a.textContent.match(/\d+ messages/)[0]));
+  visible.forEach(c => grid.appendChild(c));
+}
+search.addEventListener('input', applyFilter);
+sortSel.addEventListener('change', applyFilter);
+</script>
+<p class="footer">Generated: 2026-12-29 13:49:05 · Model: Muse Glimmer 1.5 30B · Running environment: Intel(R) Core(TM) i5-14600K 32 GB RAM, Nvidia RTX 5080 16 GB · The current session is excluded. Filesystem paths are omitted.</p>
+</body>
+</html>
