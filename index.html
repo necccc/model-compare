@@ -7,21 +7,64 @@
 
     <title>Comparison of locally run models in a coding context</title>
 
-    <link rel="stylesheet" href="/reset.css" />
-    <link rel="canonical" href="https://web.site/page" />
+    <link rel="stylesheet" href="reset.css" />
+    <link rel="canonical" href="https://necccc.github.io/model-compare" />
     <link
       rel="alternate"
       type="text/markdown"
-      href="https://web.site/page.md"
+      href="https://necccc.github.io/model-compare/index.md"
     />
     <link rel="me" href="https://mastodon.social/@username" />
 
+    <style>
+      html,
+      body {
+        background-color: #fdfdfd;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 16px;
+        margin: 1rem;
+      }
+
+      h1,
+      h2,
+      p,
+      ul li:last-child {
+        margin-bottom: 0.8rem;
+      }
+    </style>
+
     <meta name="description" content="Page description" />
-    <meta property="og:url" content="https://web.site/page" />
+    <meta property="og:url" content="https://necccc.github.io/model-compare" />
     <meta property="fediverse:creator" content="@" />
   </head>
 
   <body>
     <h1>Comparison of locally run models in a coding context</h1>
+
+    <p>
+      Models ran using <a href="https://magnitude.dev/">Magnitude</a> on
+      Windows, Intel Core i5-14600K, 32 GB RAM, Nvidia Geforce RTX 5080 with 16
+      GB RAM.
+    </p>
+    <p>Coding agent was <a href="https://opencode.ai/">Opencode</a>.</p>
+
+    <h2>Simple REST API implementation</h2>
+
+    <ul>
+      <li>
+        <p>Mistral 5 Nano 95B (<a href="">huggingface</a>)</p>
+        <ul>
+          <li><a href="">session summary</a></li>
+          <li><a href="">implementation</a></li>
+        </ul>
+      </li>
+      <li>
+        <p>Muse Glimmer 1.5 30B (<a href="">huggingface</a>)</p>
+        <ul>
+          <li><a href="">session summary</a></li>
+          <li><a href="">implementation</a></li>
+        </ul>
+      </li>
+    </ul>
   </body>
 </html>
