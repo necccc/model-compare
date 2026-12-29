@@ -7,9 +7,9 @@ Coding agent was [Opencode](https://opencode.ai).
 
 ## Simple REST API implementation
 
-- Mistral 5 Nano 95B ([huggingface]())
+- Mistral 5 Nano 95B ([huggingface](https://huggingface.co/magnitudedev/NemoChonk-Nano-95B-A7B-Preview-GGUF))
   - [session summary](https://necccc.github.io/model-compare/sessions/Mistral_5_Nano_95B/)
   - [implementation](https://github.com/necccc/model-compare/compare/main...mistral-5-nano-95b)
-- Muse Glimmer 1.5 30B ([huggingface]())
+- Muse Glimmer 1.5 30B ([huggingface](https://huggingface.co/magnitudedev/Muse-Glimmer-1.5-30B-GGUF))
   - [session summary](https://necccc.github.io/model-compare/sessions/Muse_Glimmer_1.5_30B/)
   - [implementation](https://github.com/necccc/model-compare/compare/main...Muse-Glimmer-1_5-30B)
