@@ -13,3 +13,6 @@ Coding agent was [Opencode](https://opencode.ai).
 - Muse Glimmer 1.5 30B ([huggingface](https://huggingface.co/magnitudedev/Muse-Glimmer-1.5-30B-GGUF))
   - [session summary](https://necccc.github.io/model-compare/sessions/Muse_Glimmer_1.5_30B/)
   - [implementation](https://github.com/necccc/model-compare/compare/main...Muse-Glimmer-1_5-30B)
+- Qwen3.8 Flash Next ([huggingface](https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF))
+  - [session summary](https://necccc.github.io/model-compare/sessions/Qwen3.8-Flash-Next/)
+  - [implementation](https://github.com/necccc/model-compare/compare/main...Qwen3.8-Flash-Next)
