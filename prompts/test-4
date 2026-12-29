@@ -1,3 +1,0 @@
-Implement a new endpoint to delete a task by uuid.
-
-Validate the endpoint using tests, saved as a separate test, next to the created route file.
