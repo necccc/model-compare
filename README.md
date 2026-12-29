@@ -1,0 +1,15 @@
+# Comparison of locally run models in a coding context
+
+Models ran using [Magnitude](https://magnitude.dev/) on
+Windows, Intel Core i5-14600K, 32 GB RAM, Nvidia Geforce RTX 5080 with 16 GB RAM.
+
+Coding agent was [Opencode](https://opencode.ai).
+
+## Simple REST API implementation
+
+- Mistral 5 Nano 95B ([huggingface]())
+  - [session summary](https://necccc.github.io/model-compare/sessions/Mistral_5_Nano_95B/)
+  - [implementation](https://github.com/necccc/model-compare/compare/main...mistral-5-nano-95b)
+- Muse Glimmer 1.5 30B ([huggingface]())
+  - [session summary](https://necccc.github.io/model-compare/sessions/Muse_Glimmer_1.5_30B/)
+  - [implementation](https://github.com/necccc/model-compare/compare/main...Muse-Glimmer-1_5-30B)
