@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OpenCode Session Analysis</title>
+<style>
+  :root {
+    --bg: #0f1216;
+    --panel: #171c22;
+    --panel-2: #1f2530;
+    --line: #263039;
+    --text: #e8edf2;
+    --muted: #93a0ad;
+    --accent: #4f9cff;
+    --accent-2: #33d6a8;
+    --warn: #e6b365;
+    --user: #4f9cff;
+    --assistant: #33d6a8;
+    --tool: #b48cc4;
+    --reason: #6b7683;
+    --radius: 12px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  header {
+    padding: 28px 32px 20px;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, #131820, #101418);
+  }
+  header h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0 0 14px; color: var(--muted); }
+  .badges { display: flex; flex-wrap: wrap; gap: 10px; }
+  .badge {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 14px;
+    background: var(--panel);
+    font-size: 13px;
+    color: var(--text);
+  }
+  .badge b { color: var(--accent); font-weight: 600; }
+  .badge.env b { color: var(--accent-2); }
+  main { padding: 24px 32px 60px; max-width: 1200px; margin: 0 auto; }
+  h2 { margin: 26px 0 12px; font-size: 18px; letter-spacing: -0.01em; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .stat {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+  }
+  .stat .v { font-size: 22px; font-weight: 600; }
+  .stat .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+  .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .chart { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+  .chart h3 { margin: 0 0 10px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .bar { display: grid; grid-template-columns: 130px 1fr 60px; align-items: center; gap: 8px; margin: 6px 0; font-size: 13px; }
+  .bar .track { background: var(--panel-2); border-radius: 6px; height: 10px; overflow: hidden; }
+  .bar .fill { height: 100%; background: var(--accent); border-radius: 6px; }
+  .bar .fill.alt { background: var(--accent-2); }
+  .bar .n { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+  .toolbar input, .toolbar select {
+    background: var(--panel); border: 1px solid var(--line); color: var(--text);
+    border-radius: 8px; padding: 9px 12px; font-size: 14px;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; margin-top: 14px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 16px; cursor: pointer; transition: border-color .15s, transform .15s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card h3 { margin: 0 0 8px; font-size: 16px; }
+  .meta { display: flex; gap: 8px; flex-wrap: wrap; color: var(--muted); font-size: 12px; }
+  .spark { display: flex; gap: 2px; margin-top: 12px; height: 26px; }
+  .spark i { flex: 1; background: var(--accent-2); border-radius: 2px; opacity: .85; min-width: 3px; }
+  .pill { display: inline-block; border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; font-size: 12px; background: var(--panel-2); }
+  .pill.ok { color: var(--accent-2); border-color: #2c7f66; }
+  .pill.model { color: var(--accent); border-color: #2f5a8c; }
+  .modal {
+    position: fixed; inset: 0; background: rgba(8,10,13,.72); display: none;
+    padding: 24px; overflow: auto; z-index: 50;
+  }
+  .modal.open { display: block; }
+  .sheet {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    max-width: 1000px; margin: 0 auto; padding: 22px;
+  }
+  .sheet header.sheet-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
+  .sheet h2 { margin: 0; font-size: 22px; }
+  .close { background: var(--panel-2); border: 1px solid var(--line); color: var(--text); border-radius: 8px; padding: 8px 12px; cursor: pointer; font-size: 14px; }
+  .sheet-head div { display: flex; gap: 8px; }
+  .raw { color: var(--accent); font-size: 13px; text-decoration: none; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: var(--panel-2); }
+  .raw:hover { border-color: var(--accent); }
+  .kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 12px 0; }
+  .kv div { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .kv span { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .07em; }
+  .prompt { background: var(--panel-2); border: 1px solid var(--line); border-left: 3px solid var(--user); border-radius: 8px; padding: 12px 14px; white-space: pre-wrap; }
+  .summary { background: var(--panel-2); border: 1px solid var(--line); border-left: 3px solid var(--assistant); border-radius: 8px; padding: 12px 14px; white-space: pre-wrap; }
+  .rich p { margin: 6px 0; }
+  .rich h4 { margin: 10px 0 4px; font-size: 14px; color: var(--text); }
+  .rich ul { margin: 6px 0; padding-left: 20px; }
+  .rich li { margin: 4px 0; }
+  .rich code { font-family: var(--mono); font-size: 12.5px; background: #0d1117; border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+  .timeline { margin-top: 18px; }
+  .event { border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); padding: 10px 12px; margin: 8px 0; }
+  .event .who { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .event.user { border-left: 3px solid var(--user); }
+  .event.assistant { border-left: 3px solid var(--assistant); }
+  .event.tool { border-left: 3px solid var(--tool); }
+  .event.reasoning { border-left: 3px solid var(--reason); }
+  .event pre { margin: 6px 0 0; font-family: var(--mono); font-size: 12px; white-space: pre-wrap; color: var(--muted); }
+  .toggle { color: var(--accent); cursor: pointer; font-size: 12px; border: 0; background: none; padding: 0; }
+  .files { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .empty { color: var(--muted); }
+  footer { color: var(--muted); font-size: 12px; margin-top: 30px; border-top: 1px solid var(--line); padding-top: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>OpenCode Session Analysis</h1>
+  <p>Exported sessions from this machine, browsable by session.</p>
+  <div class="badges">
+    <div class="badge env"><b>Hardware</b> Intel(R) Core(TM) i5-14600K 32 GB RAM, Nvidia RTX 5080 16 GB</div>
+    <div class="badge"><b>Model</b> Qwen3.8 Flash Next</div>
+  </div>
+</header>
+<main>
+  <h2>Overview</h2>
+  <div class="stats" id="stats"></div>
+  <div class="charts" id="charts"></div>
+
+  <h2>Sessions</h2>
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search sessions…" />
+    <select id="sort">
+      <option value="newest">Newest first</option>
+      <option value="oldest">Oldest first</option>
+      <option value="tools">Most tool calls</option>
+      <option value="duration">Longest running</option>
+    </select>
+  </div>
+  <div class="grid" id="grid"></div>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="sheet" id="sheet"></div>
+  </div>
+
+  <footer>Generated <span id="gen"></span> · raw exports in the <code>sessions/</code> folder beside this page</footer>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const DATA = JSON.parse(document.getElementById("data").textContent);
+const SESSIONS = DATA.sessions;
+
+const esc = (s) => String(s ?? "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const num = (n) => (n || 0).toLocaleString();
+const date = (t) => new Date(t).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+const dur = (ms) => {
+  const m = Math.round((ms || 0) / 60000);
+  if (m < 60) return m + " min";
+  return Math.floor(m / 60) + " h " + (m % 60) + " min";
+};
+const offset = (ms) => {
+  const s = Math.round((ms || 0) / 1000);
+  if (s < 60) return s + "s";
+  const m = Math.round(s / 60);
+  if (m < 60) return m + "m";
+  return Math.floor(m / 60) + "h" + (m % 60) + "m";
+};
+const modelLabel = (m) => {
+  if (!m) return "unknown";
+  const label = m.split("/").pop();
+  return label === "coder" ? DATA.model : label;
+};
+
+// Minimal markdown so prompts and summaries read well in the UI.
+function inline(s) {
+  return esc(s)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/(?<![\w*])\*([^*\n]+)\*(?![\w*])/g, "<em>$1</em>");
+}
+function md(text) {
+  const out = [];
+  let list = false;
+  for (const line of String(text || "").split("\n")) {
+    const h = line.match(/^(#{1,4})\s+(.*)$/);
+    if (h) {
+      if (list) { out.push("</ul>"); list = false; }
+      out.push(`<h4>${inline(h[2])}</h4>`);
+      continue;
+    }
+    const li = line.match(/^\s*[-*]\s+(.*)$/);
+    if (li) {
+      if (!list) { out.push("<ul>"); list = true; }
+      out.push(`<li>${inline(li[1])}</li>`);
+      continue;
+    }
+    if (list) { out.push("</ul>"); list = false; }
+    if (!line.trim()) continue;
+    out.push(`<p>${inline(line)}</p>`);
+  }
+  if (list) out.push("</ul>");
+  return out.join("");
+}
+
+// ---- overview ----
+const totals = SESSIONS.reduce(
+  (a, s) => ({
+    sessions: a.sessions + 1,
+    messages: a.messages + s.messageCount,
+    toolCalls: a.toolCalls + s.toolCalls,
+    input: a.input + (s.tokens.input || 0),
+    output: a.output + (s.tokens.output || 0),
+    cache: a.cache + (s.tokens.cache?.read || 0),
+    time: a.time + s.duration,
+    files: a.files + s.files.length,
+  }),
+  { sessions: 0, messages: 0, toolCalls: 0, input: 0, output: 0, cache: 0, time: 0, files: 0 }
+);
+const dates = SESSIONS.map((s) => s.created);
+const span = dates.length ? dur(Math.max(...dates) - Math.min(...dates)) : "—";
+
+document.getElementById("stats").innerHTML = [
+  ["Sessions", num(totals.sessions)],
+  ["Messages", num(totals.messages)],
+  ["Tool calls", num(totals.toolCalls)],
+  ["Active time", dur(totals.time)],
+  ["Input tokens", num(totals.input)],
+  ["Output tokens", num(totals.output)],
+  ["Cached tokens", num(totals.cache)],
+  ["Date span", span],
+].map(([k, v]) => `<div class="stat"><div class="v">${esc(v)}</div><div class="k">${esc(k)}</div></div>`).join("");
+
+function bars(title, entries, alt) {
+  if (!entries.length) return "";
+  const max = Math.max(...entries.map((e) => e[1]));
+  return `<div class="chart"><h3>${esc(title)}</h3>` +
+    entries.map(([k, v, display]) =>
+      `<div class="bar"><div>${esc(k)}</div><div class="track"><div class="fill${alt ? " alt" : ""}" style="width:${(v / max) * 100}%"></div></div><div class="n">${esc(display ?? num(v))}</div></div>`
+    ).join("") + "</div>";
+}
+
+const toolTotals = new Map();
+const modelTotals = new Map();
+const outcomeTotals = new Map();
+for (const s of SESSIONS) {
+  for (const [t, n] of s.tools) toolTotals.set(t, (toolTotals.get(t) || 0) + n);
+  for (const [m, n] of s.models) modelTotals.set(modelLabel(m), (modelTotals.get(modelLabel(m)) || 0) + n);
+  outcomeTotals.set(s.outcome, (outcomeTotals.get(s.outcome) || 0) + 1);
+}
+
+document.getElementById("charts").innerHTML = [
+  bars("Tool usage", [...toolTotals].sort((a, b) => b[1] - a[1]).slice(0, 10), false),
+  bars("Model usage", [...modelTotals].sort((a, b) => b[1] - a[1]), true),
+  bars("Session outcome", [...outcomeTotals].sort((a, b) => b[1] - a[1]), true),
+  bars("Output tokens by session", SESSIONS.map((s) => [s.title.length > 26 ? s.title.slice(0, 26) + "…" : s.title, s.tokens.output]), false),
+  bars("Active time by session", SESSIONS.map((s) => [s.title.length > 26 ? s.title.slice(0, 26) + "…" : s.title, s.duration, dur(s.duration)]), true),
+].join("");
+
+// ---- session cards ----
+function sparkline(session) {
+  const start = session.created;
+  const end = session.updated || session.created;
+  const buckets = 24;
+  const span = Math.max(1, end - start);
+  const bins = new Array(buckets).fill(0);
+  for (const m of session.timeline) {
+    for (const item of m.items) {
+      if (item.kind !== "tool" || !item.time) continue;
+      const idx = Math.min(buckets - 1, Math.max(0, Math.floor(((item.time - start) / span) * buckets)));
+      bins[idx]++;
+    }
+  }
+  const max = Math.max(1, ...bins);
+  return `<div class="spark">${bins.map((b) => `<i style="height:${Math.max(4, (b / max) * 100)}%"></i>`).join("")}</div>`;
+}
+
+let view = [...SESSIONS];
+function render() {
+  document.getElementById("grid").innerHTML = view.map((s) => `
+    <article class="card" data-id="${esc(s.id)}">
+      <h3>${esc(s.title)}</h3>
+      <div class="meta">
+        <span>${date(s.created)}</span>
+        <span>${dur(s.duration)}</span>
+        <span>${num(s.messageCount)} messages</span>
+        <span>${num(s.toolCalls)} tool calls</span>
+        <span>${num(s.tokens.input)} in / ${num(s.tokens.output)} out</span>
+      </div>
+      <div class="meta" style="margin-top:8px">
+        <span class="pill model">${esc(modelLabel(s.models[0]?.[0]))}</span>
+        <span class="pill ok">${esc(s.outcome)}</span>
+      </div>
+      ${sparkline(s)}
+    </article>`).join("") || `<p class="empty">No sessions match.</p>`;
+}
+
+document.getElementById("search").addEventListener("input", (e) => {
+  const q = e.target.value.toLowerCase();
+  view = SESSIONS.filter((s) => (s.title + " " + s.openingPrompt + " " + s.files.join(" ")).toLowerCase().includes(q));
+  render();
+});
+document.getElementById("sort").addEventListener("change", (e) => {
+  const v = e.target.value;
+  view.sort((a, b) => v === "oldest" ? a.created - b.created
+    : v === "tools" ? b.toolCalls - a.toolCalls
+    : v === "duration" ? b.duration - a.duration
+    : b.created - a.created);
+  render();
+});
+
+// ---- detail view ----
+function renderEvent(e, sessionStart) {
+  const rel = e.time?.created ? " + " + offset(e.time.created - sessionStart) : "";
+  const head = `<div class="who"><span>${esc(e.type === "user" ? "User" : (e.agent || "assistant"))}${e.model ? " · " + esc(modelLabel(e.model)) : ""}</span><span>${rel}</span></div>`;
+  let body = "";
+  for (const item of e.items) {
+    if (item.kind === "text") body += `<div class="rich">${md(item.text)}</div>`;
+    else if (item.kind === "reasoning") {
+      body += `<button class="toggle" data-kind="reasoning">reasoning ▸</button><pre hidden>${esc(item.text)}</pre>`;
+    } else {
+      const more = item.outputChars > item.output.length ? ` (${num(item.outputChars)} chars total)` : "";
+      body += `<div class="event tool"><div class="who"><span>${esc(item.name)}</span><span>${esc(item.status)}</span></div>` +
+        (item.input ? `<pre>${esc(item.input)}</pre>` : "") +
+        `<button class="toggle" data-kind="output">output${more}</button><pre hidden>${esc(item.output)}</pre></div>`;
+    }
+  }
+  return `<div class="event ${esc(e.type)}">${head}${body || '<pre class="empty">(no content)</pre>'}</div>`;
+}
+
+function open(session) {
+  const sheet = document.getElementById("sheet");
+  sheet.innerHTML = `
+    <header class="sheet-head">
+      <h2>${esc(session.title)}</h2>
+      <div>
+        <a class="raw" href="sessions/${encodeURIComponent(session.slug)}.json" target="_blank" rel="noopener">raw export</a>
+        <button class="close" id="close">Close</button>
+      </div>
+    </header>
+    <div class="kv">
+      <div><span>Model</span>${esc(modelLabel(session.models[0]?.[0]))}</div>
+      <div><span>Started</span>${date(session.created)}</div>
+      <div><span>Duration</span>${dur(session.duration)}</div>
+      <div><span>Outcome</span>${esc(session.outcome)}</div>
+      <div><span>Messages</span>${num(session.messageCount)}</div>
+      <div><span>Tool calls</span>${num(session.toolCalls)}</div>
+      <div><span>Tokens in / out</span>${num(session.tokens.input)} / ${num(session.tokens.output)}</div>
+      <div><span>Cache read</span>${num(session.tokens.cache?.read)}</div>
+    </div>
+    ${bars("Tool usage in this session", session.tools.slice(0, 12), false)}
+    ${session.files.length ? `<div class="files">${session.files.map((f) => `<span class="pill">${esc(f)}</span>`).join("")}</div>` : ""}
+    <h2 style="margin-top:18px">Task</h2>
+    <div class="prompt rich">${md(session.openingPrompt || "(none)")}</div>
+    ${session.finalSummary ? `<h2 style="margin-top:18px">Final summary</h2><div class="summary rich">${md(session.finalSummary)}</div>` : ""}
+    <h2 style="margin-top:18px">Timeline (${num(session.timeline.length)} events)</h2>
+    <div class="timeline">${session.timeline.map((e) => renderEvent(e, session.created)).join("")}</div>`;
+  sheet.querySelectorAll(".toggle").forEach((b) => {
+    b.addEventListener("click", () => {
+      const pre = b.nextElementSibling;
+      pre.hidden = !pre.hidden;
+      b.textContent = b.dataset.kind + (pre.hidden ? " ▸" : " ▾");
+    });
+  });
+  document.getElementById("close").addEventListener("click", close);
+  document.getElementById("modal").classList.add("open");
+}
+function close() {
+  document.getElementById("modal").classList.remove("open");
+}
+document.getElementById("grid").addEventListener("click", (e) => {
+  const card = e.target.closest(".card");
+  if (card) open(SESSIONS.find((s) => s.id === card.dataset.id));
+});
+document.getElementById("modal").addEventListener("click", (e) => { if (e.target.id === "modal") close(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+
+document.getElementById("gen").textContent = new Date(DATA.generated).toLocaleString();
+render();
+
+// Deep link: index.html?session=<id or slug> opens that session directly.
+const wanted = new URLSearchParams(location.search).get("session");
+if (wanted) {
+  const s = SESSIONS.find((x) => x.id === wanted || x.slug === wanted);
+  if (s) open(s);
+}
+</script>
+</body>
+</html>
