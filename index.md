@@ -16,3 +16,6 @@ Coding agent was [Opencode](https://opencode.ai).
 - Qwen3.8 Flash Next ([huggingface](https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF))
   - [session summary](https://necccc.github.io/model-compare/sessions/Qwen3.8-Flash-Next/)
   - [implementation](https://github.com/necccc/model-compare/compare/main...Qwen3.8-Flash-Next)
+- Qwen3.8 27B Fable 5 Coding Distilled ([huggingface](https://huggingface.co/mradermacher/Qwen3.8-27B-Fable-5-Coding-Distilled-i1-GGUF))
+  - [session summary](https://necccc.github.io/model-compare/sessions/Qwen3.8-27B-Fable-5-Coding-Distilled/)
+  - [implementation](https://github.com/necccc/model-compare/compare/main...Qwen3.8-27B-Fable-5-Coding-Distilled)
